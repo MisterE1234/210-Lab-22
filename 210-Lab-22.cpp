@@ -161,7 +161,11 @@ void delete_val(int value) {
     Node* temp = head;
     while (temp && temp->data != value)
     temp = temp->next;
-    if (!temp) return; // Value not found
+    
+    if (!temp){ // Value not found
+        cout << "Value " << value << " not found in the list. Node not deleted.\n";
+        return; 
+    }
     if (temp->prev) {
     temp->prev->next = temp->next;
     }
