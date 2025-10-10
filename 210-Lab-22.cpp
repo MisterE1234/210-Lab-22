@@ -1,6 +1,6 @@
 //COMSC-210|Lab-22|Ethan Aylard
 //IDE used: Visual Studio Code
-
+//Purpose: Implement a doubly linked list from canvas and upgrade it to include a destructor that deletes all nodes in the list.
 
 #include <iostream>
 using namespace std;
@@ -24,6 +24,45 @@ struct Node {
 public:
 // constructor
     DoublyLinkedList() { head = nullptr; tail = nullptr; }
+
+// methods
+
+//This method will delete a node by ist position. It also covers if the head or tail node is deleted.
+void delete-pos() {
+    if (!head) return; // Empty list
+    int position;
+    cout << "Enter the position of the node to delete (0-based index): ";
+    cin >> position;
+
+    if (position < 0) {
+        cout << "Position must be >= 0." << endl;
+        return;
+    }
+
+    Node* temp = head;
+    for (int i = 0; i < position && temp; ++i)
+        temp = temp->next;
+
+    if (!temp) {
+        cout << "Position exceeds list size. Node not deleted.\n";
+        return;
+    }
+    
+    if (temp->prev) {
+        temp->prev->next = temp->next;
+    } 
+    else {
+        head = temp->next; // Deleting the head
+    }
+    if (temp->next) {
+        temp->next->prev = temp->prev;
+    } 
+    else {
+        tail = temp->prev; // Deleting the tail
+    }
+    delete temp;
+}
+
 void push_back(int value) {
     Node* newNode = new Node(value);
     if (!tail) // if there's no tail, the list is empty
@@ -119,7 +158,8 @@ void print_reverse() {
 
     while (current) {
     cout << current->data << " ";
-    current = current->prev;Node* temp = head;
+    current = current->prev;
+    Node* temp = head;
     for (int i = 0; i < position && temp; ++i)
     temp = temp->next;
 
@@ -164,29 +204,35 @@ void delete_node(int value) {
 }
 
 void print() {
-Node* current = head;
-if (!current) return;
-while (current) {
-cout << current->data << " ";
-current = current->next;
+    Node* current = head;
+    if (!current) return;
+
+    while (current) {
+    cout << current->data << " ";
+    current = current->next;
+    }
+
+    cout << endl;
 }
-cout << endl;
-}
+
 void print_reverse() {
-Node* current = tail;
-if (!current) return;
-while (current) {
-cout << current->data << " ";
-current = current->prev;
+    Node* current = tail;
+    if (!current) return;
+
+    while (current) {
+        cout << current->data << " ";
+        current = current->prev;
+    }
+
+    cout << endl;
 }
-cout << endl;
-}
+// destructor
 ~DoublyLinkedList() {
-while (head) {
-Node* temp = head;
-head = head->next;
-delete temp;
-}
+    while (head) {
+    Node* temp = head;
+    head = head->next;
+    delete temp;
+    }
 }
 };
 
