@@ -3,6 +3,8 @@
 //Purpose: Implement a doubly linked list from canvas and upgrade it to include a destructor that deletes all nodes in the list.
 
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 const int MIN_NR = 10, MAX_NR = 99, MIN_LS = 5, MAX_LS = 20;
 
@@ -29,11 +31,22 @@ public:
 
 //This method will delete a node by ist position. It also covers if the head or tail node is deleted.
 void delete_pos() {
+    bool valid = false;
     if (!head) return; // Empty list
     int position;
-    cout << "Enter the position of the node to delete (0-based index): ";
-    cin >> position;
-
+    //Getting a valid position from the user
+    while (!valid) {
+        cout << "Enter the position of the node to delete (0-based index): ";
+        cin >> position;
+        if (!cin.fail()) {
+            valid = true;
+        } else {
+            cout << "Position must be an integer. Try again.\n";
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+    }
+    
     //Making sure the position is at least 0
     if (position < 0) {
         cout << "Position must be >= 0." << endl;
@@ -205,17 +218,57 @@ void print_reverse() {
 
 // Driver program
 int main() {
+
+    srand(time(0));
+    bool valid = false;
     DoublyLinkedList list;
     int size = rand() % (MAX_LS-MIN_LS+1) + MIN_LS;
 
+    // Populate the list with random values
     for (int i = 0; i < size; ++i)
     list.push_back(rand() % (MAX_NR-MIN_NR+1) + MIN_NR);
+    // Print the list front and back
     cout << "List forward: ";
     list.print();
-
     cout << "List backward: ";
     list.print_reverse();
 
+    // Test the deleting methods:
+    //delete the node at the front:
+    cout << "Popping front.\n";
+    list.pop_front();
+    cout << "List forward: ";
+    list.print();
+
+    //delete the node at the back:
+    cout << "Popping back.\n";
+    list.pop_back();
+    cout << "List forward: ";
+    list.print();
+
+    //delete a node by its value:
+    while (!valid) {
+        cout << "Enter a value to delete: ";
+        int val;
+        cin >> val;
+        if (!cin.fail()) {
+            valid = true;
+            list.delete_val(val);
+        } else {
+            cout << "Value must be an integer. Try again.\n";
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+    }
+    cout << "List forward: ";
+    list.print();
+
+    //delete a node by its position:
+    list.delete_pos();
+    cout << "List forward: ";
+    list.print();
+
+    //Completely delete the list, then try to print it:
     cout << "Deleting list, then trying to print.\n";
     list.~DoublyLinkedList();
     cout << "List forward: ";
