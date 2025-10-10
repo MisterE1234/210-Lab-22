@@ -28,32 +28,35 @@ public:
 // methods
 
 //This method will delete a node by ist position. It also covers if the head or tail node is deleted.
-void delete-pos() {
+void delete_pos() {
     if (!head) return; // Empty list
     int position;
     cout << "Enter the position of the node to delete (0-based index): ";
     cin >> position;
 
+    //Making sure the position is at least 0
     if (position < 0) {
         cout << "Position must be >= 0." << endl;
         return;
     }
-
+    // Traverse to the node at the specified position
     Node* temp = head;
     for (int i = 0; i < position && temp; ++i)
         temp = temp->next;
-
+    // If position is greater than the number of nodes
     if (!temp) {
         cout << "Position exceeds list size. Node not deleted.\n";
         return;
     }
-    
+    // Unlink the node from the list
     if (temp->prev) {
         temp->prev->next = temp->next;
     } 
+    // If head is to be deleted
     else {
-        head = temp->next; // Deleting the head
+        head = temp->next; 
     }
+    // If tail is to be deleted
     if (temp->next) {
         temp->next->prev = temp->prev;
     } 
@@ -63,6 +66,27 @@ void delete-pos() {
     delete temp;
 }
 
+//This method will delete the head node of the list.
+void pop_front() {
+    if (!head) return; // Empty list
+    Node* temp = head;
+    head = head->next;
+    if (head) head->prev = nullptr;
+    else tail = nullptr; // List became empty
+    delete temp;
+}
+
+//This method will delete the tail node of the list.
+void pop_back() {
+    if (!tail) return; // Empty list
+    Node* temp = tail;
+    tail = tail->prev;
+    if (tail) tail->next = nullptr;
+    else head = nullptr; // List became empty
+    delete temp;
+}
+
+//This method will add a node to the end of the list.
 void push_back(int value) {
     Node* newNode = new Node(value);
     if (!tail) // if there's no tail, the list is empty
@@ -74,6 +98,7 @@ void push_back(int value) {
     }
 }
 
+//This method will add a node to the front of the list.
 void push_front(int value) {
     Node* newNode = new Node(value);
     if (!head) // if there's no head, the list is empty
@@ -85,6 +110,7 @@ void push_front(int value) {
     }
 }
 
+//This method will insert a node after a specified position.
 void insert_after(int value, int position) {
     if (position < 0) {
     cout << "Position must be >= 0." << endl;
@@ -116,7 +142,8 @@ void insert_after(int value, int position) {
     temp->next = newNode;
 }
 
-void delete_node(int value) {
+//This method will delete a node by its value.
+void delete_val(int value) {
     if (!head) return; // Empty list
     Node* temp = head;
     while (temp && temp->data != value)
@@ -140,6 +167,7 @@ void delete_node(int value) {
     delete temp;
 }
 
+//This method will print the list from head to tail.
 void print() {
     Node* current = head;
     if (!current) return;
@@ -152,69 +180,7 @@ void print() {
     cout << endl;
 }
 
-void print_reverse() {
-    Node* current = tail;
-    if (!current) return;
-
-    while (current) {
-    cout << current->data << " ";
-    current = current->prev;
-    Node* temp = head;
-    for (int i = 0; i < position && temp; ++i)
-    temp = temp->next;
-
-    if (!temp) {
-    cout << "Position exceeds list size. Node not inserted.\n";
-
-    delete newNode;
-    return;
-    }
-
-    newNode->next = temp->next;
-    newNode->prev = temp;
-
-    if (temp->next)
-    temp->next->prev = newNode;
-    else
-    tail = newNode; // Inserting at the end
-    temp->next = newNode;
-}
-
-void delete_node(int value) {
-    if (!head) return; // Empty list
-    Node* temp = head;
-
-    while (temp && temp->data != value)
-        temp = temp->next;
-    if (!temp) return;
-     // Value not found
-    if (temp->prev) {
-        temp->prev->next = temp->next;
-    } 
-    else {
-        head = temp->next; // Deleting the head
-    }
-    if (temp->next) {
-        temp->next->prev = temp->prev;
-    } 
-    else {
-        tail = temp->prev; // Deleting the tail
-    }
-    delete temp;
-}
-
-void print() {
-    Node* current = head;
-    if (!current) return;
-
-    while (current) {
-    cout << current->data << " ";
-    current = current->next;
-    }
-
-    cout << endl;
-}
-
+//This method will print the list from tail to head.
 void print_reverse() {
     Node* current = tail;
     if (!current) return;
